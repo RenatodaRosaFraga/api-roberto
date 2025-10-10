@@ -3,6 +3,7 @@ package br.com.senac.api.modelos;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 public class Pedidos {
@@ -20,7 +21,12 @@ public class Pedidos {
     @Column(nullable = false)
     private LocalDateTime dataCriacao;
 
+    @Column
     private LocalDateTime dataEntrega;
+
+    // OneToMany vai na tabela pai, a tabela aonde vai buscar as informações na tabela filha
+    @OneToMany(mappedBy = "pedido")
+    private List<PedidosItens> itens;
 
     public Long getId() {
         return id;
@@ -60,5 +66,13 @@ public class Pedidos {
 
     public void setDataEntrega(LocalDateTime dataEntrega) {
         this.dataEntrega = dataEntrega;
+    }
+
+    public List<PedidosItens> getItens() {
+        return itens;
+    }
+
+    public void setItens(List<PedidosItens> itens) {
+        this.itens = itens;
     }
 }

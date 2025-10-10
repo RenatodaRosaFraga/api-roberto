@@ -2,11 +2,13 @@ package br.com.senac.api.services;
 
 import br.com.senac.api.controllers.dtos.CarroRequestDTO;
 import br.com.senac.api.modelos.Carro;
+import br.com.senac.api.modelos.Pedidos;
 import br.com.senac.api.repositorios.CarroRepositorio;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CarroService {
@@ -17,6 +19,7 @@ public class CarroService {
     public List<Carro> listarTodos() {
         return carroRepositorio.findAll();
     }
+
 
     public Carro criar(CarroRequestDTO carro) {
         Carro carroPersist = new Carro();
@@ -37,6 +40,14 @@ public class CarroService {
         carroPersist.setId(id);
 
         return carroRepositorio.save(carroPersist);
+    }
+
+    public Carro listarById(Long id ){
+        Optional<Carro> carroResult = carroRepositorio.findById(id);
+        if(carroResult.isEmpty()){
+            throw new RuntimeException("carro não encontrado");
+        }
+        return carroResult.get();
     }
 
     public void deletar(Long id) {

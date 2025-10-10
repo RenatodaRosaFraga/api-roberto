@@ -24,6 +24,11 @@ public class CarroController {
         return ResponseEntity.ok(carroService.listarTodos());
     }
 
+    @GetMapping("/listar/{id}")
+    public ResponseEntity<Carro> listarTodos(@PathVariable Long id) {
+        return ResponseEntity.ok(carroService.listarById(id));
+    }
+
     @PostMapping("/criar")
     public ResponseEntity<Carro> criar(@RequestBody CarroRequestDTO carro) {
         try {
